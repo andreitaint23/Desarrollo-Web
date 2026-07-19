@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Permite que el sistema se adapte a teléfonos y computadoras -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registro de Estudiantes</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Hoja de estilos propia -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Encabezado semántico -->
+    <header class="encabezado">
+        <div class="container">
+            <h1>Sistema de Registro de Estudiantes</h1>
+            <p>Laboratorio 1 - Desarrollo Web</p>
+        </div>
+    </header>
+
+    <!-- Menú de navegación semántico -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Registro Estudiantil</a>
+
+            <span class="navbar-text text-white">
+                Universidad Mariano Gálvez
+            </span>
+        </div>
+    </nav>
+
+    <!-- Contenido principal semántico -->
+    <main class="container my-4">
+
+        <!-- Sección informativa -->
+        <section class="bienvenida mb-4">
+            <h2>Administración de estudiantes</h2>
+
+            <p>
+                Complete el siguiente formulario para registrar estudiantes.
+                Los campos marcados son obligatorios.
+            </p>
+        </section>
+
+        <!-- Mensajes de éxito o error -->
+        <div id="mensaje"></div>
+
+        <!-- Sección del formulario -->
+        <section class="contenedor-formulario mb-5">
+            <h2 class="titulo-seccion">Nuevo estudiante</h2>
+
+            <form id="formularioEstudiante" novalidate>
+
+                <div class="formulario-flex">
+
+                    <div class="campo-formulario">
+                        <label for="carnet" class="form-label">
+                            Número de carnet
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="carnet"
+                            placeholder="Ejemplo: 8590-23-19423"
+                            minlength="5"
+                            maxlength="20"
+                            pattern="[0-9-]+"
+                            required
+                        >
+
+                        <div class="invalid-feedback">
+                            Ingrese un carnet válido utilizando números y guiones.
+                        </div>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="nombre" class="form-label">
+                            Nombre
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="nombre"
+                            placeholder="Ingrese el nombre"
+                            minlength="2"
+                            maxlength="40"
+                            required
+                        >
+
+                        <div class="invalid-feedback">
+                            El nombre debe tener al menos 2 caracteres.
+                        </div>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="apellido" class="form-label">
+                            Apellido
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="apellido"
+                            placeholder="Ingrese el apellido"
+                            minlength="2"
+                            maxlength="40"
+                            required
+                        >
+
+                        <div class="invalid-feedback">
+                            El apellido debe tener al menos 2 caracteres.
+                        </div>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="correo" class="form-label">
+                            Correo electrónico
+                        </label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="correo"
+                            placeholder="estudiante@correo.com"
+                            required
+                        >
+
+                        <div class="invalid-feedback">
+                            Ingrese un correo electrónico válido.
+                        </div>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="carrera" class="form-label">
+                            Carrera
+                        </label>
+
+                        <select
+                            class="form-select"
+                            id="carrera"
+                            required
+                        >
+                            <option value="">Seleccione una carrera</option>
+                            <option value="Ingeniería en Sistemas">
+                                Ingeniería en Sistemas
+                            </option>
+                            <option value="Administración de Empresas">
+                                Administración de Empresas
+                            </option>
+                            <option value="Derecho">
+                                Derecho
+                            </option>
+                            <option value="Psicología">
+                                Psicología
+                            </option>
+                            <option value="Contaduría Pública">
+                                Contaduría Pública
+                            </option>
+                        </select>
+
+                        <div class="invalid-feedback">
+                            Seleccione una carrera.
+                        </div>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="semestre" class="form-label">
+                            Semestre
+                        </label>
+
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="semestre"
+                            placeholder="1"
+                            min="1"
+                            max="10"
+                            required
+                        >
+
+                        <div class="invalid-feedback">
+                            El semestre debe estar entre 1 y 10.
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="botones-formulario mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        Registrar estudiante
+                    </button>
+
+                    <button type="reset" class="btn btn-secondary">
+                        Limpiar formulario
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Sección del listado -->
+        <section class="contenedor-tabla">
+
+            <div class="resumen">
+                <h2 class="titulo-seccion mb-0">
+                    Estudiantes registrados
+                </h2>
+
+                <span class="badge bg-primary fs-6">
+                    Total: <span id="totalEstudiantes">0</span>
+                </span>
+            </div>
+
+            <div class="table-responsive mt-3">
+                <table class="table table-striped table-hover table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>No.</th>
+                            <th>Carnet</th>
+                            <th>Nombre completo</th>
+                            <th>Correo</th>
+                            <th>Carrera</th>
+                            <th>Semestre</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaEstudiantes">
+                        <!-- JavaScript agregará los registros aquí -->
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Pie de página semántico -->
+    <footer class="pie-pagina">
+        <div class="container">
+            <p class="mb-0">
+                Sistema de Registro de Estudiantes - Desarrollo Web
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript de Bootstrap -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- JavaScript propio -->
+    <script src="script.js"></script>
+
+</body>
+</html>

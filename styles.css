@@ -1,0 +1,154 @@
+/* Modelo de cajas */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f4f6f9;
+    color: #212529;
+    font-family: Arial, Helvetica, sans-serif;
+
+    /* Flexbox para mantener el pie de página abajo */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Encabezado */
+.encabezado {
+    background: linear-gradient(135deg, #0d6efd, #084298);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.encabezado h1 {
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.encabezado p {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* El contenido principal utiliza el espacio disponible */
+main {
+    flex: 1;
+}
+
+.bienvenida {
+    background-color: white;
+    border-left: 6px solid #0d6efd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Modelo de cajas aplicado en los contenedores */
+.contenedor-formulario,
+.contenedor-tabla {
+    background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.titulo-seccion {
+    color: #084298;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Flexbox para organizar los campos */
+.formulario-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.campo-formulario {
+    flex: 1 1 300px;
+}
+
+.form-label {
+    font-weight: bold;
+}
+
+/* Flexbox para los botones */
+.botones-formulario {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.botones-formulario .btn {
+    min-width: 190px;
+}
+
+/* Flexbox para el encabezado de la tabla */
+.resumen {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+table {
+    vertical-align: middle;
+}
+
+.pie-pagina {
+    background-color: #212529;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .encabezado {
+        padding: 25px 15px;
+    }
+
+    .encabezado h1 {
+        font-size: 27px;
+    }
+
+    .contenedor-formulario,
+    .contenedor-tabla {
+        padding: 18px;
+    }
+
+    .resumen {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .botones-formulario {
+        flex-direction: column;
+    }
+
+    .botones-formulario .btn {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .encabezado h1 {
+        font-size: 23px;
+    }
+
+    .encabezado p {
+        font-size: 15px;
+    }
+
+    .titulo-seccion {
+        font-size: 20px;
+    }
+}
